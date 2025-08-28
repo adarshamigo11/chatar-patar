@@ -1,0 +1,63 @@
+// Prisma schema for lightweight CMS
+// Using SQLite for local development
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model TrainingVideo {
+  id        Int      @id @default(autoincrement())
+  title     String
+  description String?
+  url       String
+  thumbnail String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RecipePlan {
+  id        Int      @id @default(autoincrement())
+  title     String
+  description String?
+  documentUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model FranchisePlan {
+  id        Int      @id @default(autoincrement())
+  name      String
+  details   String?
+  priceINR  Int?
+  brochureUrl String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RoiPreset {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  valueJson String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model BlogPost {
+  id        Int      @id @default(autoincrement())
+  title     String
+  excerpt   String?
+  content   String
+  author    String
+  readTime  String?
+  tags      String?
+  imageUrl  String?
+  slug      String   @unique
+  status    String   @default("draft") // use simple string for SQLite compatibility
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
